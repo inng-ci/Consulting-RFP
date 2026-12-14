@@ -1,6 +1,8 @@
+from datetime import datetime
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from rfp_tracker.keiti_bid_fetcher import KeitiBidFetcher, parse_keiti_bid_rows
 
@@ -38,7 +40,10 @@ class KeitiBidTests(TestCase):
                 return listing_two
             return '<a href="/common/board/Download.do?fileNo=1">제안요청서.pdf</a>'
 
-        with patch("rfp_tracker.keiti_bid_fetcher.fetch_text", side_effect=response), patch("rfp_tracker.keiti_bid_fetcher.time.sleep"):
+        with patch("rfp_tracker.keiti_bid_fetcher.fetch_text", side_effect=response), patch("rfp_tracker.keiti_bid_fetcher.time.sleep"), \
+                patch("rfp_tracker.keiti_bid_fetcher.datetime") as clock:
+            # The cards are dated 2026-09-30; hold "today" inside the two-day window.
+            clock.now.return_value = datetime(2026, 10, 1, 10, tzinfo=ZoneInfo("Asia/Seoul"))
             notices = KeitiBidFetcher(source, keywords, {}, Path(".")).fetch(days=2)
         self.assertEqual(len(notices), 1)
         self.assertEqual(notices[0].external_id, "1")

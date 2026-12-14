@@ -29,7 +29,7 @@ from .tiering import TIER_1, TIER_2, UNCLASSIFIED, tier_label, tier_short_label
 
 
 BASELINE_SETTING = "notification_baseline_at"
-PUBLIC_DASHBOARD_URL = "https://24josh4281.github.io/Consulting-RFP/"
+PUBLIC_DASHBOARD_URL = "https://inng-ci.github.io/Consulting-RFP/"
 DEFAULT_NOTIFICATION_CONFIG = {
     "recipients": [],
     "min_relevance_score": 3,
@@ -225,7 +225,7 @@ TIER_SECTIONS = (
         TIER_1,
         "Tier 1 · 이너젠 직접 컨설팅 검토",
         "이너젠의 기후·GHG·ETS·공시·리스크 컨설팅 범위에 맞는 우선 검토 공고입니다.",
-        "#0B5D3B",
+        "#2F6AB8",
         "#E8F3ED",
     ),
     (
@@ -328,7 +328,7 @@ def _document_links(item: dict[str, Any]) -> str:
             continue
         label = str(document.get("label") or document.get("file_type") or "첨부 문서")
         links.append(
-            f'<a href="{html.escape(url, quote=True)}" style="color:#0B5D3B;text-decoration:underline;">'
+            f'<a href="{html.escape(url, quote=True)}" style="color:#2F6AB8;text-decoration:underline;">'
             f"{html.escape(label)}</a>"
         )
     if links:
@@ -385,14 +385,14 @@ def _notice_table(items: list[dict[str, Any]], tier: str, accent: str, tint: str
         keyword_text = html.escape(", ".join(item["matched_keywords"]) or "-")
         tier_badge = (
             f'<span style="display:inline-block;margin:0 0 6px 0;padding:3px 7px;border:1px solid #B7C9DB;'
-            f'background:#EAF2F8;color:#14365D;font-size:11px;font-weight:800;">'
+            f'background:#EAF2F8;color:#14306B;font-size:11px;font-weight:800;">'
             f'{html.escape(tier_short_label(str(item.get("business_tier") or UNCLASSIFIED)))}</span><br>'
             if tier == "new" else ""
         )
         rows.append(
             "<tr>"
             f'<td width="78%" style="border:1px solid #D1D5DB;padding:14px;vertical-align:top;word-break:break-word;">'
-            f'{tier_badge}{priority_badge}<div style="font-size:14px;font-weight:700;line-height:1.45;color:#16231D;">{title}</div>'
+            f'{tier_badge}{priority_badge}<div style="font-size:14px;font-weight:700;line-height:1.45;color:#0E1B33;">{title}</div>'
             f'<div style="margin-top:6px;color:#4B5563;font-size:12px;">{reason}</div>'
             f'<div style="margin-top:8px;color:#334155;font-size:12px;line-height:1.55;">{source} · {buyer}<br>'
             f'마감: {html.escape(_display_deadline(item))}<br>{amount_label}: {budget} · {procurement_method}</div>'
@@ -422,7 +422,7 @@ def _daily_notice_table(items: list[dict[str, Any]], accent: str, tint: str) -> 
     for item in items:
         url = html.escape(str(item.get("url") or ""), quote=True)
         title = html.escape(str(item["title"]))
-        linked_title = f'<a href="{url}" style="color:#14365D;">{title}</a>' if url else title
+        linked_title = f'<a href="{url}" style="color:#14306B;">{title}</a>' if url else title
         tier = html.escape(tier_short_label(str(item.get("business_tier") or UNCLASSIFIED)))
         buyer = html.escape(str(item.get("buyer") or item["source_name"]))
         budget = html.escape(_display_budget(item))
@@ -461,15 +461,15 @@ def _newsletter_html(
     summary_cells = []
     if mode == "daily":
         summary_cells.append(
-            '<td width="33.33%" style="border:1px solid #D1D5DB;background:#E8F0FE;padding:12px;vertical-align:top;">'
-            '<div style="font-size:12px;font-weight:700;color:#1F6FEB;">오늘 신규 Tier 1</div>'
-            f'<div style="font-size:24px;font-weight:800;color:#16231D;margin-top:3px;">{len(new_items)}</div></td>'
+            '<td width="33.33%" style="border:1px solid #D1D5DB;background:#EDF2FB;padding:12px;vertical-align:top;">'
+            '<div style="font-size:12px;font-weight:700;color:#2F6AB8;">오늘 신규 Tier 1</div>'
+            f'<div style="font-size:24px;font-weight:800;color:#0E1B33;margin-top:3px;">{len(new_items)}</div></td>'
         )
     for tier, title, _description, accent, tint in sections:
         summary_cells.append(
             f'<td width="33.33%" style="border:1px solid #D1D5DB;background:{tint};padding:12px;vertical-align:top;">'
             f'<div style="font-size:12px;font-weight:700;color:{accent};">{html.escape(tier_short_label(tier))}{" 진행 중" if mode == "daily" else ""}</div>'
-            f'<div style="font-size:24px;font-weight:800;color:#16231D;margin-top:3px;">{len(grouped[tier])}</div>'
+            f'<div style="font-size:24px;font-weight:800;color:#0E1B33;margin-top:3px;">{len(grouped[tier])}</div>'
             f'<div style="font-size:11px;color:#4B5563;margin-top:2px;">{html.escape(tier_label(tier).split(" · ", 1)[-1])}</div></td>'
         )
 
@@ -477,10 +477,10 @@ def _newsletter_html(
     if mode == "daily" or (include_all_tiers and new_items):
         sections_html.append(
             '<tr><td style="padding:0 0 22px 0;">'
-            '<div style="border-left:5px solid #1F6FEB;padding:2px 0 2px 10px;margin:0 0 8px 0;">'
-            f'<div style="font-size:16px;font-weight:800;color:#1F6FEB;">오늘 신규 추가 · Tier 1 <span style="font-size:13px;font-weight:600;color:#4B5563;">{len(new_items)}건</span></div>'
+            '<div style="border-left:5px solid #2F6AB8;padding:2px 0 2px 10px;margin:0 0 8px 0;">'
+            f'<div style="font-size:16px;font-weight:800;color:#2F6AB8;">오늘 신규 추가 · Tier 1 <span style="font-size:13px;font-weight:600;color:#4B5563;">{len(new_items)}건</span></div>'
             '<div style="font-size:12px;color:#4B5563;line-height:1.5;margin-top:3px;">오늘 처음 수집한 Tier 1 접수 공고만 표시합니다.</div></div>'
-            f'{_daily_notice_table(new_items, "#1F6FEB", "#E8F0FE") if mode == "daily" else _notice_table(new_items, "new", "#1F6FEB", "#E8F0FE")}'
+            f'{_daily_notice_table(new_items, "#2F6AB8", "#EDF2FB") if mode == "daily" else _notice_table(new_items, "new", "#2F6AB8", "#EDF2FB")}'
             '</td></tr>'
         )
     for tier, title, description, accent, tint in sections:
@@ -497,23 +497,23 @@ def _newsletter_html(
     safe_dashboard_url = html.escape(dashboard_url, quote=True)
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#F3F6F4;color:#16231D;font-family:Segoe UI,Malgun Gothic,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F3F6F4;"><tr><td align="center" style="padding:24px 10px;">
-    <table role="presentation" width="680" cellspacing="0" cellpadding="0" style="width:100%;max-width:680px;border:1px solid #C9D4CD;background:#FFFFFF;">
-      <tr><td style="background:#0B3D2E;border:1px solid #0B3D2E;padding:24px 26px;color:#FFFFFF;">
+<body style="margin:0;padding:0;background:#F4F6F9;color:#0E1B33;font-family:Segoe UI,Malgun Gothic,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F4F6F9;"><tr><td align="center" style="padding:24px 10px;">
+    <table role="presentation" width="680" cellspacing="0" cellpadding="0" style="width:100%;max-width:680px;border:1px solid #E2E7EE;background:#FFFFFF;">
+      <tr><td style="background:#14306B;border:1px solid #14306B;padding:24px 26px;color:#FFFFFF;">
         <div style="font-size:11px;letter-spacing:1.1px;font-weight:700;color:#C9E4D5;">INNERGEN CLIMATE INTELLIGENCE</div>
         <div style="font-size:22px;line-height:1.35;font-weight:800;margin-top:7px;">{html.escape(subject)}</div>
         <div style="font-size:12px;line-height:1.5;color:#DCEEE4;margin-top:7px;">기준 시각: {html.escape(generated_label)} · 공고 원문 및 첨부 RFP 확인 필요</div>
       </td></tr>
-      <tr><td style="padding:24px 26px 8px 26px;border-left:1px solid #C9D4CD;border-right:1px solid #C9D4CD;">
+      <tr><td style="padding:24px 26px 8px 26px;border-left:1px solid #E2E7EE;border-right:1px solid #E2E7EE;">
         <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#334155;">{html.escape(intro)}</p>
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #D1D5DB;border-collapse:collapse;margin:0 0 22px 0;"><tr>{''.join(summary_cells)}</tr></table>
-        <p style="margin:0 0 22px 0;"><a href="{safe_dashboard_url}" style="display:inline-block;padding:12px 18px;background:#14365D;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #14365D;">대시보드에서 한 번에 확인하기</a></p>
+        <p style="margin:0 0 22px 0;"><a href="{safe_dashboard_url}" style="display:inline-block;padding:12px 18px;background:#14306B;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #14306B;">대시보드에서 한 번에 확인하기</a></p>
       </td></tr>
-      <tr><td style="padding:0 26px;border-left:1px solid #C9D4CD;border-right:1px solid #C9D4CD;">
+      <tr><td style="padding:0 26px;border-left:1px solid #E2E7EE;border-right:1px solid #E2E7EE;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0">{''.join(sections_html)}</table>
       </td></tr>
-      <tr><td style="padding:16px 26px 22px 26px;background:#F8FAF9;border:1px solid #C9D4CD;color:#526058;font-size:12px;line-height:1.65;">
+      <tr><td style="padding:16px 26px 22px 26px;background:#F4F6F9;border:1px solid #E2E7EE;color:#526058;font-size:12px;line-height:1.65;">
         <strong style="color:#274234;">운영 안내</strong><br>
         Tier는 공고 제목·수집 메타데이터를 기준으로 한 자동 보조 분류입니다. 실제 제안 여부는 원문 공고, RFP/과업지시서, 입찰 자격 및 수행 가능성을 사람이 확인한 뒤 결정하세요.
       </td></tr>
@@ -622,7 +622,7 @@ def _email_payload(
             '<div style="font-size:12px;color:#4B5563;line-height:1.5;margin-top:3px;">접수 중인 Tier 1/2 공고 중 마감까지 D-7~D-DAY인 건입니다.</div></div>'
             f'{"".join(alert_sections)}</td></tr></table>'
         )
-        footer_marker = '<tr><td style="padding:16px 26px 22px 26px;background:#F8FAF9;'
+        footer_marker = '<tr><td style="padding:16px 26px 22px 26px;background:#F4F6F9;'
         html_body = html_body.replace(footer_marker, f'{alert_html}{footer_marker}', 1)
     return EmailPayload(notification_type, keys, notice_ids, subject, text, html_body)
 

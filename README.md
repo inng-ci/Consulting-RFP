@@ -175,7 +175,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\connect_github.ps1 -RepoUrl "
 
 처음 한 번만 저장소 소유자가 GitHub의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정해야 합니다. 그 뒤 공개 주소는 아래 형식으로 열립니다.
 
-`https://24josh4281.github.io/Consulting-RFP/`
+`https://inng-ci.github.io/Consulting-RFP/`
 
 `run_notification_cycle.ps1 -Mode daily -Send`는 메일 발송 전에 공개 화면을 생성해 `main`에 반영합니다. 공개 Pages는 실시간 DB가 아니라 마지막 배포 스냅샷이며, 화면 상단에서 생성 시각을 확인할 수 있습니다. 수동으로 최신화할 때는 아래 명령을 사용합니다.
 

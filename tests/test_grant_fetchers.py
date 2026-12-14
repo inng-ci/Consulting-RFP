@@ -254,7 +254,9 @@ class GrantDashboardTests(unittest.TestCase):
 
 class GrantSyncTests(unittest.TestCase):
     def test_grant_board_failure_does_not_stop_other_sources(self):
-        db = connect(":memory:")
+        folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(folder.cleanup)
+        db_path = str(Path(folder.name) / "sync.db")
         config = {"global": {}, "sources": [
             {"id": "broken_grant", "type": "official_grant_board", "enabled": True},
             {"id": "other_board", "type": "generic_html", "enabled": True},
@@ -269,19 +271,22 @@ class GrantSyncTests(unittest.TestCase):
                 return []
             return SimpleNamespace(fetch=fetch)
 
-        args = argparse.Namespace(config="unused", keywords="unused", db=":memory:", days=3, source_type=None)
+        args = argparse.Namespace(config="unused", keywords="unused", db=db_path, days=3, source_type=None)
         with patch("rfp_tracker.cli.read_json", side_effect=[config, {}]), \
-                patch("rfp_tracker.cli.build_fetcher", side_effect=fetcher_for), \
-                patch("rfp_tracker.cli.connect", return_value=db):
+                patch("rfp_tracker.cli.build_fetcher", side_effect=fetcher_for):
             self.assertEqual(sync_command(args), 0)
         self.assertEqual(called, ["broken_grant", "other_board"])
+        # sync_command closes its own connection, so read the result through a new one.
+        db = connect(db_path)
+        self.addCleanup(db.close)
         status, message = db.execute("select status,message from sync_runs order by id desc limit 1").fetchone()
         self.assertEqual(status, "partial")
         self.assertIn("broken_grant", message)
-        db.close()
 
     def test_bizinfo_failure_does_not_stop_other_sources(self):
-        db = connect(":memory:")
+        folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(folder.cleanup)
+        db_path = str(Path(folder.name) / "sync.db")
         config = {"global": {}, "sources": [
             {"id": "bizinfo_climate_grants", "type": "bizinfo_grant_api", "enabled": True},
             {"id": "other_board", "type": "generic_html", "enabled": True},
@@ -296,16 +301,17 @@ class GrantSyncTests(unittest.TestCase):
                 return []
             return SimpleNamespace(fetch=fetch)
 
-        args = argparse.Namespace(config="unused", keywords="unused", db=":memory:", days=3, source_type=None)
+        args = argparse.Namespace(config="unused", keywords="unused", db=db_path, days=3, source_type=None)
         with patch("rfp_tracker.cli.read_json", side_effect=[config, {}]), \
-                patch("rfp_tracker.cli.build_fetcher", side_effect=fetcher_for), \
-                patch("rfp_tracker.cli.connect", return_value=db):
+                patch("rfp_tracker.cli.build_fetcher", side_effect=fetcher_for):
             self.assertEqual(sync_command(args), 0)
         self.assertEqual(called, ["bizinfo_climate_grants", "other_board"])
+        # sync_command closes its own connection, so read the result through a new one.
+        db = connect(db_path)
+        self.addCleanup(db.close)
         status, message = db.execute("select status,message from sync_runs order by id desc limit 1").fetchone()
         self.assertEqual(status, "partial")
         self.assertIn("bizinfo_climate_grants", message)
-        db.close()
 
 
 if __name__ == "__main__":

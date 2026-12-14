@@ -889,7 +889,7 @@ class NotificationTests(unittest.TestCase):
             self.assertNotIn("탄소중립 포럼 영상 제작", newsletter)
             self.assertNotIn("샘플 배출권거래제 컨설팅", newsletter)
             self.assertIn("오늘 신규 추가 · Tier 1", newsletter)
-            self.assertIn("https://24josh4281.github.io/Consulting-RFP/", newsletter)
+            self.assertIn("https://inng-ci.github.io/Consulting-RFP/", newsletter)
             weekly_payloads = []
             weekly = dispatch_notifications(
                 connection,
@@ -958,7 +958,7 @@ class NotificationTests(unittest.TestCase):
             self.assertIn("[오늘 신규 추가 · Tier 1] 1건", captured[0].text)
             self.assertIn("현재 접수 중 Tier 1", captured[0].text)
             self.assertIn("현재 접수 중 Tier 2", captured[0].text)
-            self.assertIn("https://24josh4281.github.io/Consulting-RFP/", captured[0].text)
+            self.assertIn("https://inng-ci.github.io/Consulting-RFP/", captured[0].text)
             connection.close()
 
     def test_failed_immediate_email_stays_retryable(self):
