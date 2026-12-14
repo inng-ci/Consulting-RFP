@@ -99,6 +99,40 @@ tr[hidden], [hidden] { display:none !important; }
   .docs { width:100%; } .notice-row:nth-child(4n+3) td { background:#fff; }
 }
 @media (max-width:430px) { .kpis { grid-template-columns:1fr 1fr; } }
+.theme { display:inline-flex; margin-left:auto; border:1px solid #9AA9C6; border-radius:6px; overflow:hidden; }
+.theme button { width:auto; min-height:30px; padding:0 12px; border:0; border-radius:0; background:transparent; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; }
+.theme button[aria-pressed="true"] { background:#fff; color:var(--forest); }
+.theme button:focus-visible { outline-offset:-3px; }
+html[data-theme="ink"] { color-scheme:light; --ink:#000; --muted:#333; --forest:#A3A3A3; --accent:#595959; --brand:#000; --line:#B0B0B0; --background:#CBCBCB; }
+html[data-theme="ink"] :is(a,.lead-card h3 a,.notice-title a,.detail-toggle,.advanced summary,.more,.filter-actions button,.grant-callout strong,.grant-callout button,.kpi small,.lead-card .eyebrow,.section-count,th) { color:#000; }
+html[data-theme="ink"] :is(.kpi span,.grant-callout p,label,.result-count,.empty-lead) { color:#222; }
+html[data-theme="ink"] :focus-visible { outline-color:#000; }
+html[data-theme="ink"] .hero, html[data-theme="ink"] .hero :is(.eyebrow,p,.hero-meta) { color:#000; }
+html[data-theme="ink"] .theme { border-color:#555; }
+html[data-theme="ink"] .theme button { color:#000; }
+html[data-theme="ink"] .theme button[aria-pressed="true"] { background:#DEDEDE; color:#000; }
+html[data-theme="ink"] :is(.skip-link,.kpi,.panel,.lead-card,.urgent-item,.docs) { background:#DEDEDE; }
+html[data-theme="ink"] .panel { box-shadow:none; }
+html[data-theme="ink"] :is(.lead-card,.urgent-item,.docs) { background:#D4D4D4; border-color:#A6A6A6; }
+html[data-theme="ink"] :is(input,select,.filter-actions button,.grant-callout button,.more) { background:#E6E6E6; border-color:#808080; }
+html[data-theme="ink"] .kpi { border-left-color:#8C8C8C; }
+html[data-theme="ink"] .kpi.focus { border-left-color:#000; } html[data-theme="ink"] .kpi.support { border-left-color:#595959; } html[data-theme="ink"] .kpi.urgent { border-left-color:#262626; }
+html[data-theme="ink"] .grant-callout { background:#CFCFCF; border-color:#A6A6A6; border-left-color:#595959; }
+html[data-theme="ink"] :is(.section-count,th) { background:#BDBDBD; }
+html[data-theme="ink"] .empty-lead { background:#D4D4D4; border-color:#808080; }
+html[data-theme="ink"] .notice-row td { background:#DEDEDE; } html[data-theme="ink"] .notice-row:nth-child(4n+3) td { background:#D6D6D6; }
+html[data-theme="ink"] .notice-row:hover td { background:#C8C8C8; }
+html[data-theme="ink"] :is(.detail-row,.detail-row:hover) td { background:#CFCFCF; }
+html[data-theme="ink"] .urgent-tier:is(.tier_1,.tier_2) { color:#000; }
+html[data-theme="ink"] .tier-tag.tier_1 { background:#1F1F1F; color:#fff; } html[data-theme="ink"] .tier-tag.tier_2 { background:#A6A6A6; color:#000; } html[data-theme="ink"] .tier-tag.tier_3 { background:#C8C8C8; color:#222; }
+html[data-theme="ink"] :is(.type-tag,.type-tag.grant_application,.type-tag.procurement_bid) { background:#C4C4C4; color:#000; }
+html[data-theme="ink"] .active-status.active { background:#B4B4B4; color:#000; } html[data-theme="ink"] .active-status.inactive { background:#CFCFCF; color:#333; }
+html[data-theme="ink"] .document-status { background:#C4C4C4 !important; border-color:#808080 !important; color:#000 !important; }
+html[data-theme="ink"] .deadline-priority { background:#D0D0D0 !important; border-color:#6E6E6E !important; color:#000 !important; }
+html[data-theme="ink"] .deadline-priority.deadline-red { background:#595959 !important; border-color:#595959 !important; color:#fff !important; }
+html[data-theme="ink"] .deadline-priority.deadline-deep-red { background:#000 !important; border-color:#000 !important; color:#fff !important; }
+html[data-theme="ink"] .urgent-item { border-left-color:#8C8C8C; } html[data-theme="ink"] .urgent-item.urgent-red { border-left-color:#404040; } html[data-theme="ink"] .urgent-item.urgent-deep-red { border-left-color:#000; }
+@media (max-width:760px) { .theme { margin-left:0; } }
 """
 
 PUBLIC_DASHBOARD_JS = """
@@ -189,4 +223,20 @@ function revealPriorityCard() {
 window.addEventListener('hashchange', revealPriorityCard);
 applyFilters();
 revealPriorityCard();
+const themeRoot = document.documentElement;
+const themePicks = document.querySelectorAll('[data-theme-pick]');
+const colourOptions = Array.from(document.getElementById('deadline-priority').options, option => [option, option.textContent]).slice(2);
+function markTheme() {
+  const ink = themeRoot.dataset.theme === 'ink';
+  themePicks.forEach(pick => pick.setAttribute('aria-pressed', String((pick.dataset.themePick === 'ink') === ink)));
+  // the filter names the badge colours, which the grey screen does not have
+  colourOptions.forEach(([option, text]) => { option.textContent = ink ? text.split(' · ')[0] : text; });
+}
+themePicks.forEach(pick => pick.addEventListener('click', () => {
+  const ink = pick.dataset.themePick === 'ink';
+  if (ink) themeRoot.dataset.theme = 'ink'; else delete themeRoot.dataset.theme;
+  try { if (ink) localStorage.setItem('ig-theme', 'ink'); else localStorage.removeItem('ig-theme'); } catch (error) {}
+  markTheme();
+}));
+markTheme();
 """

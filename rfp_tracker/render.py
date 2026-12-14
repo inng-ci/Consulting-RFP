@@ -914,13 +914,13 @@ def _render_public_workbench_dashboard(payload: dict[str, object], path: Path) -
     )
     page = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기후·온실가스 공고 및 지원사업 대시보드</title><style>{PUBLIC_DASHBOARD_CSS}</style></head>
+<title>기후·온실가스 공고 및 지원사업 대시보드</title><script>try {{ if (localStorage.getItem('ig-theme') === 'ink') document.documentElement.dataset.theme = 'ink'; }} catch (error) {{}}</script><style>{PUBLIC_DASHBOARD_CSS}</style></head>
 <body><a class="skip-link" href="#notice-list">공고 목록으로 건너뛰기</a><main class="shell">
   <header class="hero">
     <div class="eyebrow">CLIMATE PROCUREMENT INTELLIGENCE</div>
     <h1>기후·온실가스 입찰과 지원사업, 한눈에 검토</h1>
     <p>나라장터 입찰과 고객사가 직접 신청하는 공식 지원사업을 별도로 표시합니다. Tier 1은 이너젠 직접 컨설팅, Tier 2는 고객사 지원사업, Tier 3는 관련 주제의 참고 공고입니다. 지원사업 신청 가능 여부는 공식 원문과 접수기간을 확인하세요.</p>
-    <div class="hero-meta"><span>나라장터 및 공식 출처</span><span>마지막 갱신 {html.escape(str(summary.get('generated_at') or '미확인'))}</span><span>공개 스냅샷</span></div>
+    <div class="hero-meta"><span>나라장터 및 공식 출처</span><span>마지막 갱신 {html.escape(str(summary.get('generated_at') or '미확인'))}</span><span>공개 스냅샷</span><span class="theme" role="group" aria-label="화면 색"><button type="button" data-theme-pick="" aria-pressed="true">기본색</button><button type="button" data-theme-pick="ink" aria-pressed="false">무채색</button></span></div>
   </header>
   <section class="kpis" aria-label="핵심 현황">{card_html}</section>
   <section id="urgent-deadlines" class="panel" aria-labelledby="urgent-heading">
